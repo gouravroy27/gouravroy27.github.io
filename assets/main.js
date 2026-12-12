@@ -347,15 +347,17 @@ Kernel /proc buffers ──(mmap read)──► Lock-Free Ring Buffer ──► 
       `
     },
     "sys-4": {
-      category: "systems & architecture · linux environments",
-      title: "Custom Linux Desktop Environments, Shell Tooling & Dotfiles Architecture",
-      meta: "linux systems · Wayland / X11 · shell optimization · active configuration",
+      category: "systems & architecture · linux customization",
+      title: "Hyprland, Kitty & Fastfetch Linux Customization + Custom 1080p Wallpapers",
+      meta: "linux systems · Hyprland (Wayland), Kitty, Fastfetch · live on github",
       content: `
-        <p>A modular, reproducibly configured Unix workstation ecosystem designed for extreme developer ergonomics and low latency.</p>
+        <p>A clean, reproducible Linux desktop customization built around Hyprland, Kitty, and Fastfetch—paired with four custom <code>1920×1080</code> PNG wallpapers and an automated installer.</p>
+        <p><a href="https://github.com/gouravroy27/hyprland-dotfiles" target="_blank" rel="noopener noreferrer">github.com/gouravroy27/hyprland-dotfiles ↗</a></p>
         <ul>
-          <li><strong>Compositor Architecture:</strong> Custom Hyprland and i3wm configs with bespoke keybindings and window rules.</li>
-          <li><strong>Sub-Millisecond Shell Startup:</strong> Heavily profiled Zsh / Bash initialization leveraging compiled Starship prompts and lazy plugin loading.</li>
-          <li><strong>Declarative Dotfiles:</strong> Automated bootstrapping via symlink managers and Ansible playbooks for zero-friction provisioning.</li>
+          <li><strong>Glitch-Free Fastfetch:</strong> Replaced <code>kitty-icat</code> animated GIFs with native inline <code>kitty</code> graphics + static PNG so the logo scrolls cleanly with terminal output.</li>
+          <li><strong>Aligned System Panels:</strong> Custom Hardware &amp; Software tree panels, single-root disk reporting, and coral/crimson accents.</li>
+          <li><strong>Custom 1080p PNG Wallpapers:</strong> Includes <code>suede-topographic.png</code>, <code>mountain-twilight.png</code>, <code>knight-eclipse.png</code>, and <code>tokyo-night-rain.png</code>.</li>
+          <li><strong>One-Command Install:</strong> <code>./install.sh</code> backs up existing configs and deploys Fastfetch + wallpapers cleanly.</li>
         </ul>
       `
     }
