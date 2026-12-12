@@ -6,8 +6,8 @@
   <meta name="color-scheme" content="dark light">
   <meta name="theme-color" id="theme-color" content="#18070b">
 
-  <title>Gourav Roy · systems & monographs</title>
-  <meta name="description" content="Personal site and technical monograph of Gourav Roy — I build multi-service Docker architectures, network proxy engines, and low-latency CLI tools for headless Linux environments.">
+  <title>Gourav Roy · systems &amp; monographs</title>
+  <meta name="description" content="Personal site and technical monograph of Gourav Roy — systems engineer building multi-service Docker architectures, network proxy engines, low-latency CLI tools, and AI agent memory infrastructure.">
   <link rel="canonical" href="https://gouravroy27.github.io/">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -27,39 +27,53 @@
 </head>
 
 <body>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
   <div class="container">
-    <header>
-      <a class="site-title" href="/">Gourav</a>
-      <nav>
-        <a href="#writing">writing</a>
-        <a href="#builds">builds</a>
-        <a href="#systems">systems</a>
-        <a href="https://github.com/gouravroy27" target="_blank" rel="noopener noreferrer">github</a>
+    <header class="site-header">
+      <a class="site-title" href="#top">Gourav</a>
+      <nav aria-label="Primary">
+        <a href="#writing" data-nav="writing">writing</a>
+        <a href="#builds" data-nav="builds">builds</a>
+        <a href="#patches" data-nav="patches">patches</a>
+        <a href="#systems" data-nav="systems">systems</a>
+        <button id="paletteOpen" class="nav-pill" type="button" aria-label="Open command palette">
+          <span>index</span> <kbd>⌘K</kbd>
+        </button>
         <button id="themeToggle" class="theme-toggle" type="button" aria-label="Toggle theme">
-          theme: <span id="themeLabel" class="badge">suede</span>
+          <span id="themeLabel" class="badge">suede</span>
         </button>
       </nav>
     </header>
 
-    <main>
-      <section class="hero">
-        <img class="art knight ink"
-             src="./assets/art/knight.png"
-             alt="Crowned knight"
-             loading="eager"
-             fetchpriority="high">
+    <main id="top">
+      <section class="hero reveal">
+        <picture>
+          <source srcset="./assets/art/knight.webp" type="image/webp">
+          <img class="art knight ink"
+               src="./assets/art/knight.png"
+               alt="Crowned knight ink illustration"
+               loading="eager"
+               fetchpriority="high">
+        </picture>
+
+        <div class="status-line">
+          <span class="pulse-dot" aria-hidden="true"></span>
+          <span>bhilai, in · open to systems &amp; ai-infra roles</span>
+        </div>
+
         <p class="bio">
-          Hey, I'm Gourav a systems engineer who finds it hard to stop at "just make it work." I build multi-service container stacks, network proxy engines, and zero-overhead CLI tools for headless Linux environments. This is where I write down what I built, why I built it, and what broke along the way.
+          Hey, I'm Gourav — a systems engineer who finds it hard to stop at "just make it work." I build network proxy engines, zero-overhead Linux CLI tools, multi-service container stacks, and memory infrastructure for AI agents. This is where I write down what I built, why I built it, and what broke along the way.
         </p>
 
         <dl class="facts">
           <div>
             <dt>focus</dt>
-            <dd>systems engineering, Docker infra, network routing, CLI tooling</dd>
+            <dd>systems engineering, network routing, Docker infra, agent memory &amp; MCP tooling</dd>
           </div>
           <div>
             <dt>languages</dt>
-            <dd>Go, C++, Python, Bash, JavaScript / Node.js, Java</dd>
+            <dd>Go, Python, C++, Bash, TypeScript / Node.js, Java</dd>
           </div>
           <div>
             <dt>environment</dt>
@@ -70,57 +84,97 @@
             <dd>BCA (Final Year) · The ICFAI University, Raipur</dd>
           </div>
         </dl>
+
+        <div class="hero-actions">
+          <button id="copyEmailBtn" class="action-chip" type="button" data-email="Gouravroy27062005@gmail.com">
+            <span class="chip-label">copy email</span>
+            <span class="chip-meta">Gouravroy27062005@gmail.com</span>
+          </button>
+          <a class="action-chip" href="https://github.com/gouravroy27" target="_blank" rel="noopener noreferrer">
+            <span class="chip-label">github</span>
+            <span class="chip-meta">@gouravroy27 ↗</span>
+          </a>
+        </div>
       </section>
 
-      <div class="divider" aria-hidden="true">
-        <img class="art wings ink"
-             src="./assets/art/wings.png"
-             alt="Angel wings"
-             loading="lazy">
+      <div class="divider reveal" aria-hidden="true">
+        <picture>
+          <source srcset="./assets/art/wings.webp" type="image/webp">
+          <img class="art wings ink"
+               src="./assets/art/wings.png"
+               alt="Angel wings divider"
+               loading="lazy">
+        </picture>
       </div>
 
-      <section id="writing">
+      <!-- Filter Bar -->
+      <div class="filter-bar reveal" role="region" aria-label="Filter monographs and builds">
+        <div class="filter-pills" role="tablist" aria-label="Topic filter">
+          <button class="filter-pill is-active" type="button" data-filter="all" role="tab" aria-selected="true">all</button>
+          <button class="filter-pill" type="button" data-filter="systems" role="tab" aria-selected="false">systems</button>
+          <button class="filter-pill" type="button" data-filter="networking" role="tab" aria-selected="false">networking</button>
+          <button class="filter-pill" type="button" data-filter="ai-infra" role="tab" aria-selected="false">ai-infra</button>
+          <button class="filter-pill" type="button" data-filter="devops" role="tab" aria-selected="false">devops</button>
+        </div>
+        <span id="filterCount" class="filter-count" aria-live="polite">showing 15 entries</span>
+      </div>
+
+      <!-- Writing -->
+      <section id="writing" class="reveal" data-section="writing">
         <h2 class="section-label">
           <span>writing</span>
-          <sup class="counter">4</sup>
+          <sup class="counter" data-counter-for="writing">4</sup>
         </h2>
-        
+
         <ul class="rows">
-          <li>
+          <li data-tags="devops systems">
             <button class="row-link" type="button" data-modal="write-1">
               <span class="title-text">zero-trust multi-container reverse proxy topologies with Docker Compose &amp; Nginx</span>
-              <time class="meta-date">oct, 2026</time>
+              <span class="row-right">
+                <span class="row-tag">devops</span>
+                <time class="meta-date">oct, 2026</time>
+              </span>
             </button>
           </li>
-          <li>
+          <li data-tags="networking systems">
             <button class="row-link" type="button" data-modal="write-2">
               <span class="title-text">automating cross-platform SOCKS5 and PAC proxy rotation across browsers in Go</span>
-              <time class="meta-date">sep, 2026</time>
+              <span class="row-right">
+                <span class="row-tag">networking</span>
+                <time class="meta-date">sep, 2026</time>
+              </span>
             </button>
           </li>
-          <li>
+          <li data-tags="systems">
             <button class="row-link" type="button" data-modal="write-3">
               <span class="title-text">building a zero-bloat server telemetry CLI in C++ and Go for headless Linux</span>
-              <time class="meta-date">sep, 2026</time>
+              <span class="row-right">
+                <span class="row-tag">systems</span>
+                <time class="meta-date">sep, 2026</time>
+              </span>
             </button>
           </li>
-          <li>
+          <li data-tags="systems networking">
             <button class="row-link" type="button" data-modal="write-4">
               <span class="title-text">WebSocket market feeds and low-latency execution pipelines for algorithmic options</span>
-              <time class="meta-date">aug, 2026</time>
+              <span class="row-right">
+                <span class="row-tag">systems</span>
+                <time class="meta-date">aug, 2026</time>
+              </span>
             </button>
           </li>
         </ul>
       </section>
 
-      <section id="builds">
+      <!-- Featured Builds -->
+      <section id="builds" class="reveal" data-section="builds">
         <h2 class="section-label">
           <span>featured builds</span>
-          <sup class="counter">3</sup>
+          <sup class="counter" data-counter-for="builds">4</sup>
         </h2>
 
         <div class="builds-list">
-          <article class="build-card">
+          <article class="build-card" data-tags="systems">
             <div class="monograph-cover">
               <div class="cover-top">
                 <span>VOL. I</span>
@@ -132,11 +186,11 @@
 
             <div class="build-content">
               <h3>headless server performance &amp; telemetry cli</h3>
-              <p class="subtitle">I got tired of heavyweight dashboards eating the very CPU they're supposed to measure. So I built this — a slim binary that reads directly from kernel procfs and renders deltas in your terminal with no flicker and under 0.2% CPU overhead.</p>
+              <p class="subtitle">I got tired of heavyweight dashboards eating the very CPU they're supposed to measure. So I built a slim binary that reads directly from kernel procfs and renders deltas in your terminal with zero flicker and under 0.2% CPU overhead.</p>
               <p class="meta">2026 · C++ &amp; Go · Systems Tooling · <span class="live-tag">● live on GitHub</span></p>
               <div class="build-actions">
                 <a class="action-link" href="https://github.com/gouravroy27/Server-Stats" target="_blank" rel="noopener noreferrer">
-                  source code <span class="tag-bracket">[github]</span>
+                  source code <span class="tag-bracket">[github ↗]</span>
                 </a>
                 <button class="action-link" type="button" data-modal="build-3-spec">
                   runtime profile <span class="tag-bracket">[read]</span>
@@ -145,10 +199,60 @@
             </div>
           </article>
 
-          <article class="build-card">
+          <article class="build-card" data-tags="networking systems">
             <div class="monograph-cover">
               <div class="cover-top">
                 <span>VOL. II</span>
+                <span>NET/SEC</span>
+              </div>
+              <div class="cover-title">proxy-rotator<br>daemon</div>
+              <div class="cover-bottom">go · v1.0</div>
+            </div>
+
+            <div class="build-content">
+              <h3>proxy-rotator — socks5 daemon &amp; pool scanner</h3>
+              <p class="subtitle">A local SOCKS5 proxy daemon in Go that automatically rotates outbound traffic across a verified pool of upstream proxies (SOCKS5, SOCKS4, HTTP CONNECT) with full-duplex TCP half-close relay, remote DNS leak prevention, and strict SSL validation.</p>
+              <p class="meta">2026 · Go, Python, Linux · <span class="live-tag">● live on GitHub</span></p>
+              <div class="build-actions">
+                <a class="action-link" href="https://github.com/gouravroy27/proxy-rotator" target="_blank" rel="noopener noreferrer">
+                  source code <span class="tag-bracket">[github ↗]</span>
+                </a>
+                <button class="action-link" type="button" data-modal="build-1-spec">
+                  runtime profile <span class="tag-bracket">[read]</span>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <article class="build-card" data-tags="ai-infra systems">
+            <div class="monograph-cover">
+              <div class="cover-top">
+                <span>VOL. III</span>
+                <span>AGENT/TTY</span>
+              </div>
+              <div class="cover-title">mirage<br>virtual-tty</div>
+              <div class="cover-bottom">ai-infra</div>
+            </div>
+
+            <div class="build-content">
+              <h3>mirage — virtual terminal for ai agents</h3>
+              <p class="subtitle">An isolated virtual terminal runtime built for autonomous AI agents—enabling deterministic PTY execution, structured output capture, and safe command sandboxing without leaking host state.</p>
+              <p class="meta">2026 · Systems &amp; AI Infra · <span class="live-tag">● live on GitHub</span></p>
+              <div class="build-actions">
+                <a class="action-link" href="https://github.com/gouravroy27/mirage" target="_blank" rel="noopener noreferrer">
+                  source code <span class="tag-bracket">[github ↗]</span>
+                </a>
+                <button class="action-link" type="button" data-modal="build-4-spec">
+                  architecture spec <span class="tag-bracket">[read]</span>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <article class="build-card" data-tags="devops systems">
+            <div class="monograph-cover">
+              <div class="cover-top">
+                <span>VOL. IV</span>
                 <span>DEVOPS</span>
               </div>
               <div class="cover-title">taskflow<br>docker-arch</div>
@@ -157,37 +261,11 @@
 
             <div class="build-content">
               <h3>taskflow — multi-service docker architecture</h3>
-              <p class="subtitle">A full-stack task manager I architected mainly to nail proper Docker networking — one exposed port, isolated internal bridges, dependency healthchecks, and zero host pollution. Still actively running locally.</p>
-              <p class="meta">2026 · Docker, Node.js, Redis, MySQL, Nginx · <span class="wip-tag">under work — push pending</span></p>
+              <p class="subtitle">A full-stack task manager architected to nail proper Docker networking — one exposed port, isolated internal bridges, dependency healthchecks, and zero host pollution.</p>
+              <p class="meta">2026 · Docker, Node.js, Redis, MySQL, Nginx · <span class="wip-tag">local build</span></p>
               <div class="build-actions">
                 <button class="action-link" type="button" data-modal="build-2-spec">
                   architecture spec <span class="tag-bracket">[read]</span>
-                </button>
-                <span class="wip-tag">[actively developing locally]</span>
-              </div>
-            </div>
-          </article>
-
-          <article class="build-card">
-            <div class="monograph-cover">
-              <div class="cover-top">
-                <span>VOL. III</span>
-                <span>NET/SEC</span>
-              </div>
-              <div class="cover-title">proxy-rotator<br>daemon</div>
-              <div class="cover-bottom">go · v1.0</div>
-            </div>
-            
-            <div class="build-content">
-              <h3>proxy-rotator — socks5 daemon &amp; pool scanner</h3>
-              <p class="subtitle">A local SOCKS5 proxy daemon that automatically rotates outbound traffic across a verified pool of upstream proxies (SOCKS5, SOCKS4, HTTP CONNECT) with full-duplex TCP half-close relay, remote DNS leak prevention, and strict SSL validation.</p>
-              <p class="meta">2026 · Go, Python, Linux · <span class="live-tag">● live on GitHub</span></p>
-              <div class="build-actions">
-                <a class="action-link" href="https://github.com/gouravroy27/proxy-rotator" target="_blank" rel="noopener noreferrer">
-                  source code <span class="tag-bracket">[github]</span>
-                </a>
-                <button class="action-link" type="button" data-modal="build-1-spec">
-                  runtime profile <span class="tag-bracket">[read]</span>
                 </button>
               </div>
             </div>
@@ -195,32 +273,62 @@
         </div>
       </section>
 
-      <section id="systems">
+      <!-- Open Source & Patches -->
+      <section id="patches" class="reveal" data-section="patches">
         <h2 class="section-label">
-          <span>systems &amp; architectures</span>
-          <sup class="counter">4</sup>
+          <span>open source &amp; patches</span>
+          <sup class="counter" data-counter-for="patches">3</sup>
         </h2>
 
         <ul class="rows">
-          <li>
+          <li data-tags="ai-infra systems">
+            <button class="row-link" type="button" data-modal="oss-1">
+              <span class="title-text">oceanbase/powercontext — historical scope descriptor migration &amp; backfill repair</span>
+              <span class="meta-tag badge-code">pr #2877 · python / sql</span>
+            </button>
+          </li>
+          <li data-tags="ai-infra systems">
+            <button class="row-link" type="button" data-modal="oss-2">
+              <span class="title-text">ashlesh-t/cognirepo — bounded behaviour tracking &amp; legacy store pruning</span>
+              <span class="meta-tag badge-code">pr #428 · mcp / graph</span>
+            </button>
+          </li>
+          <li data-tags="ai-infra">
+            <button class="row-link" type="button" data-modal="oss-3">
+              <span class="title-text">ianuacare/ianua-library — qdrant-client &gt;= 1.16 query_points migration</span>
+              <span class="meta-tag badge-code">pr #43 · vector db</span>
+            </button>
+          </li>
+        </ul>
+      </section>
+
+      <!-- Systems & Architectures -->
+      <section id="systems" class="reveal" data-section="systems">
+        <h2 class="section-label">
+          <span>systems &amp; architectures</span>
+          <sup class="counter" data-counter-for="systems">4</sup>
+        </h2>
+
+        <ul class="rows">
+          <li data-tags="systems ai-infra">
             <button class="row-link" type="button" data-modal="sys-1">
               <span class="title-text">Intelligent Document Management &amp; Automated Routing System (KMRL SIH Proposal)</span>
               <span class="meta-tag badge-code">enterprise-arch · proposal</span>
             </button>
           </li>
-          <li>
+          <li data-tags="systems networking">
             <button class="row-link" type="button" data-modal="sys-2">
               <span class="title-text">Local-First Distributed Storage &amp; Peer Synchronization Runtimes</span>
               <span class="meta-tag badge-code">distributed-sys · wip</span>
             </button>
           </li>
-          <li>
+          <li data-tags="devops systems">
             <button class="row-link" type="button" data-modal="sys-3">
               <span class="title-text">Automated Media Processing, Metadata Generation &amp; Scheduled Publishing Pipelines</span>
               <span class="meta-tag badge-code">automation · in-progress</span>
             </button>
           </li>
-          <li>
+          <li data-tags="systems">
             <button class="row-link" type="button" data-modal="sys-4">
               <span class="title-text">Custom Linux Desktop Environments, Shell Tooling &amp; Dotfiles Architecture</span>
               <span class="meta-tag badge-code">linux-systems · active</span>
@@ -230,12 +338,12 @@
       </section>
     </main>
 
-    <footer>
+    <footer class="reveal">
       <div class="foot-bar">
         <div class="foot-left">
           Gourav Roy · Bhilai, IN
         </div>
-        <nav class="foot-nav">
+        <nav class="foot-nav" aria-label="Footer links">
           <a href="https://github.com/gouravroy27" target="_blank" rel="noopener noreferrer">github</a>
           <a href="https://www.linkedin.com/in/gourav-roy-479220417/" target="_blank" rel="noopener noreferrer">linkedin</a>
           <a href="mailto:Gouravroy27062005@gmail.com">email</a>
@@ -243,29 +351,61 @@
       </div>
 
       <div class="plinth" aria-hidden="true">
-        <img class="art frieze ink" 
-             src="./assets/art/frieze.webp" 
-             alt="" 
+        <img class="art frieze ink"
+             src="./assets/art/frieze.webp"
+             alt=""
              loading="lazy">
       </div>
 
       <div class="shortcut-hint">
-        press <kbd>t</kbd> to toggle theme
+        <span><kbd>t</kbd> theme</span>
+        <span><kbd>⌘K</kbd> index</span>
+        <span><kbd>←</kbd><kbd>→</kbd> step notes</span>
+        <span><kbd>esc</kbd> close</span>
       </div>
     </footer>
   </div>
 
-  <div id="monographModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-hidden="true">
+  <!-- Monograph Detail Modal -->
+  <div id="monographModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-hidden="true">
     <div class="modal-sheet">
-      <button id="modalClose" class="modal-close-btn" type="button" aria-label="Close modal">
-        close [esc ×]
-      </button>
-      <div id="modalCategory" class="modal-category">monograph note</div>
+      <div class="modal-toolbar">
+        <div id="modalCategory" class="modal-category">monograph note</div>
+        <div class="modal-toolbar-actions">
+          <button id="modalCopyLink" class="modal-tool-btn" type="button" aria-label="Copy permalink">
+            link
+          </button>
+          <button id="modalClose" class="modal-close-btn" type="button" aria-label="Close modal">
+            close [esc]
+          </button>
+        </div>
+      </div>
+
       <h3 id="modalTitle" class="modal-title">Monograph Title</h3>
       <div id="modalMeta" class="modal-meta">october 2026 · systems engineering</div>
       <div id="modalBody" class="modal-body"></div>
+
+      <div class="modal-footer-nav">
+        <button id="modalPrev" class="modal-nav-btn" type="button">← prev</button>
+        <span id="modalCounter" class="modal-counter">1 / 15</span>
+        <button id="modalNext" class="modal-nav-btn" type="button">next →</button>
+      </div>
     </div>
   </div>
+
+  <!-- Command Palette -->
+  <div id="cmdPalette" class="palette-backdrop" role="dialog" aria-modal="true" aria-label="Command index" aria-hidden="true">
+    <div class="palette-sheet">
+      <div class="palette-input-wrap">
+        <span class="palette-prompt" aria-hidden="true">&gt;</span>
+        <input id="paletteInput" class="palette-input" type="text" placeholder="search monographs, builds, patches, or commands…" autocomplete="off" spellcheck="false">
+        <kbd class="palette-esc">esc</kbd>
+      </div>
+      <ul id="paletteResults" class="palette-results" role="listbox"></ul>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
   <script src="./assets/main.js" defer></script>
 </body>
